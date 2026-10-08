@@ -1,0 +1,14 @@
+{
+  "name": "zeepora-calculator-simulator",
+  "compatibility_date": "2026-10-08",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    {
+      "pattern": "simulator.zeepora.com",
+      "custom_domain": true
+    }
+  ],
+  "workers_dev": false
+}
