@@ -54,7 +54,15 @@ if (calculator) {
       return;
     }
     if (shift) {
-      key=({sin:'asin',cos:'acos',tan:'atan',ln:'exp',sqrt:'square','π':'e',factorial:'%',reciprocal:'abs'})[key]??key;
+      const family = calculator.closest('.model-page')?.classList;
+      if ((family?.contains('cw') && key==='ans') || (!family?.contains('cw') && !family?.contains('indigo') && key==='exp10')) key='π';
+      else if (calculator.classList.contains('hardware-calculator') && !family?.contains('cw') && !family?.contains('indigo') && key==='reciprocal') key='factorial';
+      else if (family?.contains('indigo') && key==='reciprocal') key='second reciprocal';
+      else if (family?.contains('cw') && key==='square') key='log';
+      else if (family?.contains('indigo') && key==='square') key='sqrt';
+      else if (family?.contains('indigo') && key==='negative') key='ans';
+      else if (family?.contains('indigo') && key==='log') key='tenpow';
+      else key=({sin:'asin',cos:'acos',tan:'atan',ln:'exp',sqrt:'square','π':'e',factorial:'%',reciprocal:'abs',logbase:'ln'})[key]??key;
       shift=false;
       calculator.querySelector('[data-key="shift"]')?.classList.remove('shift-active');
     }
@@ -62,12 +70,16 @@ if (calculator) {
     if (['+','−','×','÷','(',')','π'].includes(key)) return append(key);
     if (key==='e'||key==='%') return append(key);
     if (key==='pow') return append('^');
+    if (key==='exp10') return append('×10^(');
+    if (key==='tenpow') return append('10^(');
+    if (key==='negative') return append('−');
+    if (key==='logbase') { showStatus('Using base 10 logarithm in the current preview'); return append('log('); }
     if (key==='square') return append('^2');
     if (key==='factorial') return append('!');
     if (key==='reciprocal') { expression=expression ? `1/(${expression})` : '1/('; justCalculated=false; paint(); return; }
     if (['sin','cos','tan','asin','acos','atan','log','ln','sqrt','exp','abs'].includes(key)) return append(`${key}(`);
     if (key==='ans') return append('ans');
-    if (key==='mode') { angle=angle==='DEG'?'RAD':'DEG'; paint(); showStatus(`${angle} mode`); return; }
+    if (key==='mode'||key==='settings') { angle=angle==='DEG'?'RAD':'DEG'; paint(); showStatus(`${angle} mode`); return; }
     if (key==='del') { expression=expression.slice(0,-1); justCalculated=false; paint(); return; }
     if (key==='ac'||key==='on') { expression=''; resultEl.textContent='0'; justCalculated=false; paint(); showStatus('Cleared'); return; }
     if (key==='=') {
@@ -79,7 +91,8 @@ if (calculator) {
       } catch(error) { resultEl.textContent='Error'; showStatus(error.message); }
       return;
     }
-    if (['left','right','up','down'].includes(key)) showStatus('Cursor navigation is coming in a later model update');
+    if (['left','right','up','down'].includes(key)) { showStatus('Cursor navigation is coming in a later model update'); return; }
+    showStatus(`${key} is not yet supported in this model preview`);
   }
   calculator.addEventListener('click',event=>{ const key=event.target.closest('[data-key]'); if(key) press(key.dataset.key); });
   document.addEventListener('keydown',event=>{
@@ -91,6 +104,9 @@ if (calculator) {
     else if (event.key==='*') press('×');
     else if (event.key==='/') { event.preventDefault(); press('÷'); }
     else if (event.key==='-') press('−');
+    else if (event.key==='!') press('factorial');
+    else if (event.key==='%') append('%');
+    else if (event.key.toLowerCase()==='p') press('π');
     else if (['+','(',')','^'].includes(event.key)) append(event.key);
   });
   document.querySelector('#clear-history')?.addEventListener('click',()=>{history=[];historyEl.innerHTML='<li class="empty-history">No calculations yet. Try 12 × 8.</li>';});

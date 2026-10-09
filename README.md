@@ -1,6 +1,6 @@
 # Calcarium
 
-An independent calculator simulator library, deployed on Cloudflare at `https://simulator.zeepora.com`. The current catalog has 21 Casio models and the TI-30XS MultiView. Their pages list supported and planned features so visitors can distinguish the current core-mode simulator from full hardware emulation.
+An independent calculator simulator library, deployed on Cloudflare at `https://simulator.zeepora.com`. The current catalog has 21 Casio models and the TI-30XS MultiView. Every page uses a real front photograph with interactive key hotspots and a live screen overlay. Their pages list supported and planned features so visitors can distinguish the current core-mode simulator from full hardware emulation.
 
 ## Run
 
@@ -15,9 +15,12 @@ Serve `dist/` with any static server. Each model has a generated route at `/<bra
 
 1. Add a model record in `src/models.js`, using the manufacturer's documentation for the description and feature list.
 2. Implement any new key behavior in `src/app.js` and math semantics in `src/engine.js`.
-3. Add model-specific behavior tests and run `npm run qa`.
-4. Change a feature from planned to supported only after its behavior has been verified against the model's documentation.
+3. For a new hardware family, add a photographed key map in `src/hardware.js`. Record image provenance in `IMAGE_SOURCES.md`.
+4. Add model-specific behavior tests and run `npm run qa`.
+5. Change a feature from planned to supported only after its behavior has been verified against the model's documentation.
 
 ## Current limits
 
-The current models share a scientific calculation engine. Natural display, fractions, statistics and other mode-specific behavior are not implemented. These are independent educational simulations, not manufacturer software.
+The current models share a scientific calculation engine. The photographs match the physical appearance of the selected models, but not every photographed key has an implemented behavior. Natural display, fractions, statistics and other mode-specific behavior are not implemented. These are independent educational simulations, not manufacturer software.
+
+The QA command checks route coverage, 22 product images, photo key-map bounds, SEO files and calculator core tests. It cannot certify pixel-perfect appearance or full firmware equivalence; those require visual review and model-specific manual tests.
