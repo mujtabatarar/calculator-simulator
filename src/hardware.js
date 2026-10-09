@@ -75,10 +75,49 @@ export const hardware = {
   }
 };
 
-export const hardwareFamily = model => model.brandSlug === 'texas-instruments' ? 'ti' : model.tone === 'graphite' ? 'es' : model.tone;
+hardware.ms_old = {
+  frame:[340,20,520,960],stageClass:'legacy-ms-stage',screen:[411,165,378,120],
+  keys:[
+    ['shift',426,374],['mode',711,374],['on',774,374],['up',600,355],['left',555,396],['right',645,396],['down',600,433],
+    ['reciprocal',434,445],['combination',500,445],['polar',695,445],['cube',765,445],
+    ...upperSix([502,556,615],[
+      ['fraction','sqrt','square','pow','log','ln'],
+      ['negative','angle','hyperbolic','sin','cos','tan'],
+      ['memory','engineering','(',')','fraction','memory']
+    ],[435,500,565,630,695,765]),
+    ...commonRows([440,520,600,680,755],[690,756,825,895])
+  ]
+};
+hardware.ms_old_advanced = {
+  ...hardware.ms_old,
+  keys:hardware.ms_old.keys.map(([key,x,y])=>y===445?[
+    ({reciprocal:'calc',combination:'integral',polar:'reciprocal',cube:'constants'})[key]||key,x,y
+  ]:[key,x,y])
+};
+hardware.es_old = {
+  frame:[365,25,470,950],stageClass:'legacy-es-stage',screen:[423,167,355,141],
+  keys:[
+    ['shift',438,388],['mode',699,388],['on',764,388],['up',600,385],['left',555,420],['right',645,420],['down',600,455],
+    ['calc',437,465],['nthroot',500,465],['reciprocal',699,465],['logbase',764,465],
+    ...upperSix([520,574,628],[
+      ['fraction','sqrt','square','pow','log','ln'],
+      ['negative','angle','hyperbolic','sin','cos','tan'],
+      ['memory','engineering','(',')','fraction','memory']
+    ],[437,500,565,632,699,764]),
+    ...commonRows([445,523,600,680,754],[692,758,825,892])
+  ]
+};
+hardware.es_old_basic = {
+  ...hardware.es_old,
+  keys:hardware.es_old.keys.map(([key,x,y])=>y===465?[
+    ({calc:'abs',nthroot:'cube'})[key]||key,x,y
+  ]:[key,x,y])
+};
+
+export const hardwareFamily = model => model.hardwareProfile || (model.brandSlug === 'texas-instruments' ? 'ti' : model.tone === 'graphite' ? 'es' : model.tone);
 export const hardwareButton = ([key,x,y], frame=[328,30,544,1140]) => {
-  const label = ({del:'Delete',ac:'Clear all',sqrt:'Square root',square:'Square',pow:'Power',exp10:'Scientific notation',ans:'Previous answer',mode:'Mode / angle',fraction:'Fraction key',memory:'Memory key',engineering:'Engineering notation',negative:'Negative sign',angle:'Angle key',hyperbolic:'Hyperbolic key',home:'Home menu',settings:'Settings',back:'Back',variable:'Variable',function:'Function',catalog:'Catalog',tools:'Tools',opt:'Options',calc:'Calc',nthroot:'Nth root',logbase:'Logarithm base',combination:'Combinations',polar:'Polar conversion',cube:'Cube',probability:'Probability menu',data:'Data editor',table:'Table mode'})[key] || key;
-  const available = ['0','1','2','3','4','5','6','7','8','9','.','+','−','×','÷','(',')','=','ac','del','shift','mode','settings','on','sin','cos','tan','sqrt','square','pow','log','ln','logbase','ans','exp10','reciprocal','negative','π'].includes(key);
+  const label = ({del:'Delete',ac:'Clear all',sqrt:'Square root',square:'Square',pow:'Power',exp10:'Scientific notation',ans:'Previous answer',mode:'Mode / angle',fraction:'Fraction key',memory:'Memory key',engineering:'Engineering notation',negative:'Negative sign',angle:'Angle key',hyperbolic:'Hyperbolic key',home:'Home menu',settings:'Settings',back:'Back',variable:'Variable',function:'Function',catalog:'Catalog',tools:'Tools',opt:'Options',calc:'Calc',nthroot:'Nth root',logbase:'Logarithm base',combination:'Combinations',polar:'Polar conversion',cube:'Cube',probability:'Probability menu',data:'Data editor',table:'Table mode',integral:'Integral',constants:'Constants',abs:'Absolute value'})[key] || key;
+  const available = ['0','1','2','3','4','5','6','7','8','9','.','+','−','×','÷','(',')','=','ac','del','shift','mode','settings','on','sin','cos','tan','sqrt','square','cube','pow','log','ln','logbase','ans','exp10','reciprocal','negative','π','abs'].includes(key);
   const [left,top,width,height]=frame;
   const style = `left:${((x-left)/width*100).toFixed(2)}%;top:${((y-top)/height*100).toFixed(2)}%`;
   return `<button type="button" class="hardware-key" data-key="${key}" aria-label="${label}${available?'':' (not yet supported)'}" title="${label}${available?'':' — not yet supported'}" style="${style}"></button>`;

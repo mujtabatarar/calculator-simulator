@@ -76,6 +76,7 @@ if (calculator) {
     if (key==='negative') return append('−');
     if (key==='logbase') { showStatus('Using base 10 logarithm in the current preview'); return append('log('); }
     if (key==='square') return append('^2');
+    if (key==='cube') return append('^3');
     if (key==='factorial') return append('!');
     if (key==='reciprocal') { expression=expression ? `1/(${expression})` : '1/('; justCalculated=false; paint(); return; }
     if (['sin','cos','tan','asin','acos','atan','log','ln','sqrt','exp','abs'].includes(key)) return append(`${key}(`);

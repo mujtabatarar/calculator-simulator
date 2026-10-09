@@ -84,3 +84,37 @@ const additionalCasioModels = casioFamilies.flatMap(series => series.models.map(
   keys: models[0].keys
 })));
 models.splice(1, 0, ...additionalCasioModels);
+
+// Additional catalog entries are individually photographed Casio products.
+// Color suffixes are separate Casio product identifiers, with their own pages.
+const nextTwenty = [
+  ['fx-350MS','MS original','ms-legacy','ms_old','jpg',1000],
+  ['fx-570MS','MS original','ms','ms','jpg',1200],
+  ['fx-82MS','MS original','ms-legacy','ms_old','jpg',1000],
+  ['fx-85MS','MS original','ms-legacy','ms_old','jpg',1000],
+  ['fx-95MS','MS original','ms-legacy','ms_old','jpg',1000],
+  ['fx-991MS','MS original','ms-legacy','ms_old_advanced','jpg',1000],
+  ['fx-570ES PLUS','ES PLUS original','es-legacy','es_old','jpg',1000],
+  ['fx-82ES PLUS BK','ES PLUS original','es-legacy','es_old_basic','jpg',1000],
+  ['fx-85ES PLUS','ES PLUS original','es-legacy','es_old_basic','jpg',1000],
+  ['fx-95ES PLUS','ES PLUS original','es-legacy','es_old_basic','jpg',1000],
+  ['fx-991ES PLUS','ES PLUS original','es-legacy','es_old','jpg',1000],
+  ['fx-991CW-PK','ClassWiz CW color','cw','cw','png',1200],
+  ['fx-991EX-BU','ClassWiz EX color','ex','ex','png',1200],
+  ['fx-991EX-PK','ClassWiz EX color','ex','ex','png',1200],
+  ['fx-570EX-BU','ClassWiz EX color','ex','ex','png',1200],
+  ['fx-570EX-PK','ClassWiz EX color','ex','ex','png',1200],
+  ['fx-570ES PLUS-2BU','ES PLUS 2nd edition color','es','es','png',1200],
+  ['fx-570ES PLUS-2PK','ES PLUS 2nd edition color','es','es','png',1200],
+  ['fx-82ES PLUS-2BU','ES PLUS 2nd edition color','es','es','png',1200],
+  ['fx-82ES PLUS-2PK','ES PLUS 2nd edition color','es','es','png',1200]
+].map(([name,family,tone,hardwareProfile,imageExt,imageHeight])=>({
+  brand:'Casio',brandSlug:'casio',slug:name.toLowerCase().replaceAll(' ','-'),name,family,tone,hardwareProfile,imageExt,imageHeight,
+  display:family.startsWith('MS')?'Two-line display':'Natural textbook display',
+  description:`Explore the Casio ${name} with a photographed front, interactive core calculation keys, and a clear list of modes still in development.`,
+  reference:`https://www.casio.com/intl/scientific-calculators/product.${name.replaceAll(' ','').toUpperCase()}/`,
+  supported:coreSupported,
+  planned:['Full model-specific key behavior','Original screen and menu navigation','Fraction and exact-result modes','Statistics and memory modes','Full model-specific function set'],
+  keys:models[0].keys
+}));
+models.splice(-1,0,...nextTwenty);

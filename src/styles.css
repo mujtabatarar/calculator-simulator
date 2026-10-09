@@ -12,6 +12,11 @@
 .hardware-stage{transform:perspective(1300px) rotateX(0) rotateY(0);transition:transform .28s ease,filter .28s ease}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.hardware-stage:hover{transform:perspective(1300px) rotateX(1.4deg) rotateY(-2deg);filter:drop-shadow(22px 27px 21px #14203244)}}
 .hardware-image{position:absolute;display:block;top:-2.632%;left:50%;width:220.588%;height:auto;max-width:none;transform:translateX(-50%);user-select:none;pointer-events:none}
+.legacy-ms-stage{aspect-ratio:520/960}
+.legacy-ms-stage .hardware-image{top:-2.083%;width:230.769%}
+.legacy-es-stage{aspect-ratio:470/950}
+.legacy-es-stage .hardware-image{top:-2.632%;width:255.319%}
+.ms-legacy .hardware-screen{background:#d5e3df}
 .ti-stage{aspect-ratio:946/2048}
 .ti-stage .hardware-image{top:0;left:0;width:100%;transform:none}
 .ti-stage .hardware-screen{background:#b1bb9c}
