@@ -25,8 +25,13 @@ for (const model of models) {
     const image=await readFile(join(dist,'product-images',filename));
     if (extension==='png') {
       assert.equal(image.subarray(1,4).toString(),'PNG',`${filename}: invalid PNG`);
-      assert.equal(image.readUInt32BE(16),1200,`${filename}: wrong image width`);
-      assert.equal(image.readUInt32BE(20),1200,`${filename}: wrong image height`);
+      const width=image.readUInt32BE(16);
+      const height=image.readUInt32BE(20);
+      assert.ok(width>=1420 && height>=1420,`${filename}: full-resolution product image is missing`);
+      assert.ok(html.includes(`width="${width}" height="${height}"`),`${url}: image dimensions do not match the full-resolution asset`);
+      const thumbnail=await readFile(join(dist,'product-thumbnails',filename));
+      assert.equal(thumbnail.readUInt32BE(16),1200,`${filename}: wrong thumbnail width`);
+      assert.equal(thumbnail.readUInt32BE(20),1200,`${filename}: wrong thumbnail height`);
     } else {
       assert.equal(image.readUInt16BE(0),0xffd8,`${filename}: invalid JPEG`);
       assert.ok(image.length>40_000,`${filename}: incomplete photograph`);
@@ -51,12 +56,14 @@ for (const model of models) {
     for (const [key,x,y] of map.keys) assert.ok(x>=0&&x<=946&&y>=0&&y<=2048,`${url}: ${key} hotspot outside photograph`);
   }
   assert.ok((await stat(file)).size>3000);
+  assert.ok(html.includes('id="sound-toggle"'),`${url}: sound toggle is missing`);
+  assert.ok(!html.includes('class="hardware-key" data-key="7" title='),`${url}: key tooltip should not cover the photograph`);
 }
 assert.equal(photoHashes.size,41,'Every Casio model needs its own distinct front photograph');
 const home=await readFile(join(dist,'index.html'),'utf8');
 assert.ok(home.includes('id="model-search"'),'Homepage search is missing');
 for(const model of models) assert.ok(home.includes(pathFor(model)),`Homepage missing ${model.name}`);
-for(const model of models.filter(model=>model.brand==='Casio')) assert.ok(home.includes(`/product-images/${model.slug}.${model.imageExt || 'png'}`),`Homepage missing ${model.name} photograph`);
+for(const model of models.filter(model=>model.brand==='Casio')) assert.ok(home.includes(`/${(model.imageExt || 'png')==='png'?'product-thumbnails':'product-images'}/${model.slug}.${model.imageExt || 'png'}`),`Homepage missing ${model.name} photograph`);
 assert.ok(home.includes('/product-images/ti-30xs-multiview.jpg'),'Homepage missing TI photograph');
 const sitemap=await readFile(join(dist,'sitemap.xml'),'utf8');
 for(const path of ['/',...models.map(pathFor)]) assert.ok(sitemap.includes(`https://simulator.zeepora.com${path}`));

@@ -28,6 +28,53 @@ if (calculator) {
   let history = [];
   let justCalculated = false;
   let shift = false;
+  const soundToggle = document.querySelector('#sound-toggle');
+  let soundEnabled = true;
+  try { soundEnabled = localStorage.getItem('calcarium-key-sound') !== 'off'; } catch {}
+  const syncSoundToggle = () => {
+    if (!soundToggle) return;
+    soundToggle.setAttribute('aria-pressed',String(soundEnabled));
+    soundToggle.setAttribute('aria-label',soundEnabled?'Mute calculator key sounds':'Enable calculator key sounds');
+    soundToggle.innerHTML = `${soundEnabled?'Sound on':'Sound off'} <span aria-hidden="true">${soundEnabled?'♪':'×'}</span>`;
+  };
+  syncSoundToggle();
+  soundToggle?.addEventListener('click',()=>{
+    soundEnabled=!soundEnabled;
+    try { localStorage.setItem('calcarium-key-sound',soundEnabled?'on':'off'); } catch {}
+    syncSoundToggle();
+  });
+  let audioContext;
+  let clickNoise;
+  const playKeyClick = () => {
+    if (!soundEnabled) return;
+    try {
+      const Context=window.AudioContext || window.webkitAudioContext;
+      if (!Context) return;
+      audioContext ||= new Context();
+      if (audioContext.state==='suspended') audioContext.resume();
+      if (!clickNoise) {
+        clickNoise=audioContext.createBuffer(1,Math.ceil(audioContext.sampleRate*.025),audioContext.sampleRate);
+        const samples=clickNoise.getChannelData(0);
+        for(let i=0;i<samples.length;i++) samples[i]=(Math.random()*2-1)*(1-i/samples.length);
+      }
+      const now=audioContext.currentTime;
+      const noise=audioContext.createBufferSource(); noise.buffer=clickNoise;
+      const filter=audioContext.createBiquadFilter(); filter.type='highpass'; filter.frequency.value=1050;
+      const noiseGain=audioContext.createGain();
+      noiseGain.gain.setValueAtTime(.065,now);
+      noiseGain.gain.exponentialRampToValueAtTime(.001,now+.025);
+      noise.connect(filter).connect(noiseGain).connect(audioContext.destination);
+      noise.start(now); noise.stop(now+.026);
+      const body=audioContext.createOscillator(); body.type='triangle';
+      body.frequency.setValueAtTime(430,now);
+      body.frequency.exponentialRampToValueAtTime(180,now+.022);
+      const bodyGain=audioContext.createGain();
+      bodyGain.gain.setValueAtTime(.045,now);
+      bodyGain.gain.exponentialRampToValueAtTime(.001,now+.024);
+      body.connect(bodyGain).connect(audioContext.destination);
+      body.start(now); body.stop(now+.025);
+    } catch { /* Audio is optional when a browser blocks playback. */ }
+  };
   const paint = () => { expressionEl.textContent = expression || '0'; angleEl.textContent=angle; };
   const showStatus = text => { statusEl.textContent=text; };
   const append = value => {
@@ -47,6 +94,7 @@ if (calculator) {
     }
   };
   function press(key) {
+    playKeyClick();
     if (key==='shift') {
       shift=!shift;
       calculator.querySelector('[data-key="shift"]')?.classList.toggle('shift-active',shift);
@@ -99,6 +147,7 @@ if (calculator) {
   calculator.addEventListener('click',event=>{ const key=event.target.closest('[data-key]'); if(key) press(key.dataset.key); });
   document.addEventListener('keydown',event=>{
     if (event.metaKey||event.ctrlKey||event.altKey) return;
+    if (event.target.closest('input,textarea,[contenteditable="true"]')) return;
     if (/^[0-9.]$/.test(event.key)) press(event.key);
     else if (event.key==='Enter'||event.key==='=') { event.preventDefault(); press('='); }
     else if (event.key==='Backspace') press('del');
@@ -107,10 +156,11 @@ if (calculator) {
     else if (event.key==='/') { event.preventDefault(); press('÷'); }
     else if (event.key==='-') press('−');
     else if (event.key==='!') press('factorial');
-    else if (event.key==='%') append('%');
+    else if (event.key==='%') press('%');
     else if (event.key.toLowerCase()==='p') press('π');
     else if (event.key.toLowerCase()==='e') press('e');
-    else if (['+','(',')','^'].includes(event.key)) append(event.key);
+    else if (event.key==='^') press('pow');
+    else if (['+','(',')'].includes(event.key)) press(event.key);
   });
   document.querySelector('#clear-history')?.addEventListener('click',()=>{history=[];historyEl.innerHTML='<li class="empty-history">No calculations yet. Try 12 × 8.</li>';});
 }

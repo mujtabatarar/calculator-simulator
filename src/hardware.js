@@ -120,5 +120,5 @@ export const hardwareButton = ([key,x,y], frame=[328,30,544,1140]) => {
   const available = ['0','1','2','3','4','5','6','7','8','9','.','+','−','×','÷','(',')','=','ac','del','shift','mode','settings','on','sin','cos','tan','sqrt','square','cube','pow','log','ln','logbase','ans','exp10','reciprocal','negative','π','abs'].includes(key);
   const [left,top,width,height]=frame;
   const style = `left:${((x-left)/width*100).toFixed(2)}%;top:${((y-top)/height*100).toFixed(2)}%`;
-  return `<button type="button" class="hardware-key" data-key="${key}" aria-label="${label}${available?'':' (not yet supported)'}" title="${label}${available?'':' — not yet supported'}" style="${style}"></button>`;
+  return `<button type="button" class="hardware-key" data-key="${key}" aria-label="${label}${available?'':' (not yet supported)'}" style="${style}"></button>`;
 };
