@@ -59,6 +59,7 @@ if (calculator) {
       else if (calculator.classList.contains('hardware-calculator') && !family?.contains('cw') && !family?.contains('indigo') && key==='reciprocal') key='factorial';
       else if (family?.contains('indigo') && key==='reciprocal') key='second reciprocal';
       else if (family?.contains('cw') && key==='square') key='log';
+      else if (family?.contains('cw') && key==='8') key='e';
       else if (family?.contains('indigo') && key==='square') key='sqrt';
       else if (family?.contains('indigo') && key==='negative') key='ans';
       else if (family?.contains('indigo') && key==='log') key='tenpow';
@@ -107,6 +108,7 @@ if (calculator) {
     else if (event.key==='!') press('factorial');
     else if (event.key==='%') append('%');
     else if (event.key.toLowerCase()==='p') press('π');
+    else if (event.key.toLowerCase()==='e') press('e');
     else if (['+','(',')','^'].includes(event.key)) append(event.key);
   });
   document.querySelector('#clear-history')?.addEventListener('click',()=>{history=[];historyEl.innerHTML='<li class="empty-history">No calculations yet. Try 12 × 8.</li>';});
