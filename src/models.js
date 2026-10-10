@@ -118,3 +118,30 @@ const nextTwenty = [
   keys:models[0].keys
 }));
 models.splice(-1,0,...nextTwenty);
+
+// Regional ClassWiz CW products have individual manufacturer product IDs and
+// distinct front photographs. Their current simulator scope remains the core.
+const regionalClassWiz = [
+  ['fx-991DE CW','fx-991de-cw','Germany','de','FX-991DECW'],
+  ['fx-87DE CW','fx-87de-cw','Germany','de','FX-87DECW'],
+  ['fx-85DE CW','fx-85de-cw','Germany','de','FX-85DECW'],
+  ['fx-82DE CW','fx-82de-cw','Germany','de','FX-82DECW'],
+  ['fx-810DE CW','fx-810de-cw','Germany','de','FX-810DECW'],
+  ['fx-991CW+ UK','fx-991cw-plus-uk','United Kingdom','uk','FX-991CW-PLUS-UK'],
+  ['fx-83GT CW+ Black','fx-83gt-cw-plus-black','United Kingdom','uk','FX-83GT-CW-PLUS-BK'],
+  ['fx-85GT CW+ Black','fx-85gt-cw-plus-black','United Kingdom','uk','FX-85GT-CW-PLUS'],
+  ['fx-85SP CW','fx-85sp-cw','Spain','es','FX-85SPCW'],
+  ['fx-82SP CW','fx-82sp-cw','Spain','es','FX-82SPCW']
+].map(([name,slug,region,locale,productId])=>{
+  const reference=`https://www.casio.com/${locale}/scientific-calculators/product.${productId}/`;
+  return {
+    brand:'Casio',brandSlug:'casio',slug,name,
+    family:`ClassWiz CW · ${region}`,tone:'cw',hardwareProfile:'cw',imageExt:'png',
+    display:'Natural textbook display',
+    description:`Explore Casio ${name}, a model sold in ${region}, with its official high-resolution front view and interactive core scientific keys. Advanced model-specific modes are still in development.`,
+    reference,productPage:reference,supported:coreSupported,
+    planned:['Original model menus and screen navigation','Fraction and exact-result modes','Statistics and table modes','Regional functions and labels','Full model-specific function set'],
+    keys:models[0].keys
+  };
+});
+models.splice(-1,0,...regionalClassWiz);

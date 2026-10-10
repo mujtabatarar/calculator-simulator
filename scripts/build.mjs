@@ -23,7 +23,7 @@ const imageSizes = new Map(await Promise.all(models.map(async m => {
 })));
 const imageWidthFor = m => imageSizes.get(m.slug)[0];
 const imageHeightFor = m => imageSizes.get(m.slug)[1];
-const productPage = m => `https://www.casio.com/intl/scientific-calculators/product.${m.name.replaceAll(' ','').toUpperCase()}/`;
+const productPage = m => m.productPage || `https://www.casio.com/intl/scientific-calculators/product.${m.name.replaceAll(' ','').toUpperCase()}/`;
 const footer = `<footer class="footer"><div><a class="logo" href="/"><span class="logo-mark">C<span>·</span></span><span>calcarium</span></a><p>Interactive calculator studies, built for learning and exploration.</p></div><div><span>Independent project. Product names belong to their owners.</span><span>© ${new Date().getFullYear()} Calcarium</span></div></footer>`;
 const renderCalculator = m => {
   if (hardware[hardwareFamily(m)]) {

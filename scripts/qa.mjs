@@ -9,8 +9,8 @@ const root = new URL('../',import.meta.url).pathname;
 const dist = join(root,'dist');
 const urls = new Set();
 const photoHashes = new Set();
-assert.equal(models.filter(model=>model.brand==='Casio').length,41,'Expected 41 Casio models');
-assert.equal(models.length,42,'Expected 42 total model pages');
+assert.equal(models.filter(model=>model.brand==='Casio').length,51,'Expected 51 Casio models');
+assert.equal(models.length,52,'Expected 52 total model pages');
 for (const model of models) {
   const url=pathFor(model);
   assert.ok(!urls.has(url),`Duplicate route: ${url}`); urls.add(url);
@@ -59,7 +59,7 @@ for (const model of models) {
   assert.ok(html.includes('id="sound-toggle"'),`${url}: sound toggle is missing`);
   assert.ok(!html.includes('class="hardware-key" data-key="7" title='),`${url}: key tooltip should not cover the photograph`);
 }
-assert.equal(photoHashes.size,41,'Every Casio model needs its own distinct front photograph');
+assert.equal(photoHashes.size,51,'Every Casio model needs its own distinct front photograph');
 const home=await readFile(join(dist,'index.html'),'utf8');
 assert.ok(home.includes('id="model-search"'),'Homepage search is missing');
 for(const model of models) assert.ok(home.includes(pathFor(model)),`Homepage missing ${model.name}`);
@@ -69,4 +69,4 @@ const sitemap=await readFile(join(dist,'sitemap.xml'),'utf8');
 for(const path of ['/',...models.map(pathFor)]) assert.ok(sitemap.includes(`https://simulator.zeepora.com${path}`));
 assert.ok((await readFile(join(dist,'robots.txt'),'utf8')).includes('Sitemap:'));
 assert.ok((await readFile(join(dist,'llms.txt'),'utf8')).includes('does not claim exact hardware emulation'));
-console.log(`QA passed: ${models.length} photographed model routes, 41 unique Casio front views, key maps, homepage, source links and crawl files.`);
+console.log(`QA passed: ${models.length} photographed model routes, 51 unique Casio front views, key maps, homepage, source links and crawl files.`);
