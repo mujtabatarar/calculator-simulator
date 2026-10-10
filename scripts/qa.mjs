@@ -9,8 +9,8 @@ const root = new URL('../',import.meta.url).pathname;
 const dist = join(root,'dist');
 const urls = new Set();
 const photoHashes = new Set();
-assert.equal(models.filter(model=>model.brand==='Casio').length,51,'Expected 51 Casio models');
-assert.equal(models.length,52,'Expected 52 total model pages');
+assert.equal(models.filter(model=>model.brand==='Casio').length,61,'Expected 61 Casio models');
+assert.equal(models.length,62,'Expected 62 total model pages');
 for (const model of models) {
   const url=pathFor(model);
   assert.ok(!urls.has(url),`Duplicate route: ${url}`); urls.add(url);
@@ -27,7 +27,7 @@ for (const model of models) {
       assert.equal(image.subarray(1,4).toString(),'PNG',`${filename}: invalid PNG`);
       const width=image.readUInt32BE(16);
       const height=image.readUInt32BE(20);
-      assert.ok(width>=1420 && height>=1420,`${filename}: full-resolution product image is missing`);
+      assert.ok(width>=(model.minImageWidth||1420) && height>=(model.minImageWidth||1420),`${filename}: full-resolution product image is missing`);
       assert.ok(html.includes(`width="${width}" height="${height}"`),`${url}: image dimensions do not match the full-resolution asset`);
       const thumbnail=await readFile(join(dist,'product-thumbnails',filename));
       assert.equal(thumbnail.readUInt32BE(16),1200,`${filename}: wrong thumbnail width`);
@@ -35,6 +35,12 @@ for (const model of models) {
     } else {
       assert.equal(image.readUInt16BE(0),0xffd8,`${filename}: invalid JPEG`);
       assert.ok(image.length>40_000,`${filename}: incomplete photograph`);
+      if (model.thumbnailExt) {
+        assert.ok(image.length>(model.imageWidth===2000?100_000:40_000),`${filename}: original photograph is missing`);
+        assert.ok(html.includes(`width="${model.imageWidth}" height="${model.imageHeight}"`),`${url}: image dimensions are wrong`);
+        const thumbnail=await readFile(join(dist,'product-thumbnails',filename));
+        assert.equal(thumbnail.readUInt16BE(0),0xffd8,`${filename}: invalid card thumbnail`);
+      }
     }
     photoHashes.add(createHash('sha256').update(image).digest('hex'));
     assert.ok(html.includes(`/product-images/${filename}`),`${url}: wrong product image`);
@@ -59,14 +65,14 @@ for (const model of models) {
   assert.ok(html.includes('id="sound-toggle"'),`${url}: sound toggle is missing`);
   assert.ok(!html.includes('class="hardware-key" data-key="7" title='),`${url}: key tooltip should not cover the photograph`);
 }
-assert.equal(photoHashes.size,51,'Every Casio model needs its own distinct front photograph');
+assert.equal(photoHashes.size,61,'Every Casio model needs its own distinct front photograph');
 const home=await readFile(join(dist,'index.html'),'utf8');
 assert.ok(home.includes('id="model-search"'),'Homepage search is missing');
 for(const model of models) assert.ok(home.includes(pathFor(model)),`Homepage missing ${model.name}`);
-for(const model of models.filter(model=>model.brand==='Casio')) assert.ok(home.includes(`/${(model.imageExt || 'png')==='png'?'product-thumbnails':'product-images'}/${model.slug}.${model.imageExt || 'png'}`),`Homepage missing ${model.name} photograph`);
+for(const model of models.filter(model=>model.brand==='Casio')) assert.ok(home.includes(`/${(model.imageExt || 'png')==='png'||model.thumbnailExt?'product-thumbnails':'product-images'}/${model.slug}.${model.imageExt || 'png'}`),`Homepage missing ${model.name} photograph`);
 assert.ok(home.includes('/product-images/ti-30xs-multiview.jpg'),'Homepage missing TI photograph');
 const sitemap=await readFile(join(dist,'sitemap.xml'),'utf8');
 for(const path of ['/',...models.map(pathFor)]) assert.ok(sitemap.includes(`https://simulator.zeepora.com${path}`));
 assert.ok((await readFile(join(dist,'robots.txt'),'utf8')).includes('Sitemap:'));
 assert.ok((await readFile(join(dist,'llms.txt'),'utf8')).includes('does not claim exact hardware emulation'));
-console.log(`QA passed: ${models.length} photographed model routes, 51 unique Casio front views, key maps, homepage, source links and crawl files.`);
+console.log(`QA passed: ${models.length} photographed model routes, 61 unique Casio front views, key maps, homepage, source links and crawl files.`);

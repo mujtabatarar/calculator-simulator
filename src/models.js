@@ -145,3 +145,31 @@ const regionalClassWiz = [
   };
 });
 models.splice(-1,0,...regionalClassWiz);
+
+// Additional official regional products, each with its own front photograph.
+// The image source and product URL for every entry are recorded in IMAGE_SOURCES.md.
+const nextTenClassWiz = [
+  ['fx-82LA CW','fx-82la-cw','Latin America','latin','FX-82LACW','png','cw'],
+  ['fx-570LA CW','fx-570la-cw','Latin America','latin','FX-570LACW','png','cw'],
+  ['fx-991LA CW','fx-991la-cw','Latin America','latin','FX-991LACW','png','cw'],
+  ['fx-JP500CW','fx-jp500cw','Japan','jp','FX-JP500CW','png','cw_japan'],
+  ['fx-JP700CW','fx-jp700cw','Japan','jp','FX-JP700CW','png','cw_japan'],
+  ['fx-JP900CW','fx-jp900cw','Japan','jp','FX-JP900CW','png','cw_japan'],
+  ['fx-991SP CW','fx-991sp-cw','Spain','es','FX-991SPCW','jpg','cw_spain'],
+  ['fx-570SP CW','fx-570sp-cw','Spain','es','FX-570SPCW','jpg','cw_spain'],
+  ['fx-9910CW','fx-9910cw','United States','us','FX-9910CW','jpg','cw_us'],
+  ['fx-85GT CW+ Blue','fx-85gt-cw-plus-blue','United Kingdom','uk','FX-85GT-CW-PLUS-EB','png','cw']
+].map(([name,slug,region,locale,productId,imageExt,hardwareProfile])=>{
+  const reference=`https://www.casio.com/${locale}/scientific-calculators/product.${productId}/`;
+  return {
+    brand:'Casio',brandSlug:'casio',slug,name,
+    family:`ClassWiz CW · ${region}`,tone:'cw',hardwareProfile,imageExt,
+    ...(imageExt==='jpg'?{thumbnailExt:'jpg',imageWidth:slug==='fx-9910cw'?1000:2000,imageHeight:slug==='fx-9910cw'?1000:2000}:{}),
+    display:'Natural textbook display',
+    description:`Explore Casio ${name}, a model sold in ${region==='United States'||region==='United Kingdom'?'the ':''}${region}, with its official front photograph and interactive core scientific keys. Advanced model-specific modes are still in development.`,
+    reference,productPage:reference,supported:coreSupported,
+    planned:['Original model menus and screen navigation','Fraction and exact-result modes','Statistics and table modes','Regional functions and labels','Full model-specific function set'],
+    keys:models[0].keys
+  };
+});
+models.splice(-1,0,...nextTenClassWiz);

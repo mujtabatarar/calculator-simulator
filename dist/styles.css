@@ -16,6 +16,10 @@
 .legacy-ms-stage .hardware-image{top:-2.083%;width:230.769%}
 .legacy-es-stage{aspect-ratio:470/950}
 .legacy-es-stage .hardware-image{top:-2.632%;width:255.319%}
+.cw-spain-stage{aspect-ratio:460/945}
+.cw-spain-stage .hardware-image{top:-14.286%;left:-82.609%;width:260.87%;transform:none}
+.cw-us-stage{aspect-ratio:448/972}
+.cw-us-stage .hardware-image{top:-10.082%;left:-85.268%;width:267.857%;transform:none}
 .ms-legacy .hardware-screen{background:#d5e3df}
 .ti-stage{aspect-ratio:946/2048}
 .ti-stage .hardware-image{top:0;left:0;width:100%;transform:none}

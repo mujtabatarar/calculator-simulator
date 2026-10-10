@@ -1,6 +1,6 @@
 # Calcarium
 
-An independent calculator simulator library, deployed on Cloudflare at `https://simulator.zeepora.com`. The current catalog has 51 Casio products and the TI-30XS MultiView. Every page uses a real front photograph with interactive key hotspots, a live screen overlay, and optional synthesized key sounds. Their pages list supported and planned features so visitors can distinguish the current core-mode simulator from full hardware emulation.
+An independent calculator simulator library, deployed on Cloudflare at `https://simulator.zeepora.com`. The current catalog has 61 Casio products and the TI-30XS MultiView. Every page uses a real front photograph with interactive key hotspots, a live screen overlay, and optional synthesized key sounds. Their pages list supported and planned features so visitors can distinguish the current core-mode simulator from full hardware emulation.
 
 ## Run
 
@@ -23,4 +23,4 @@ Serve `dist/` with any static server. Each model has a generated route at `/<bra
 
 The current models share a scientific calculation engine. The photographs match the physical appearance of the selected models, but not every photographed key has an implemented behavior. Natural display, fractions, statistics and other mode-specific behavior are not implemented. These are independent educational simulations, not manufacturer software.
 
-The QA command checks route coverage, 52 product images, 40 card thumbnails, photo key-map bounds, SEO files and calculator core tests. It cannot certify pixel-perfect appearance or full firmware equivalence; those require visual review and model-specific manual tests.
+The QA command checks route coverage, 62 product images, 50 card thumbnails, photo key-map bounds, SEO files and calculator core tests. It cannot certify pixel-perfect appearance or full firmware equivalence; those require visual review and model-specific manual tests.

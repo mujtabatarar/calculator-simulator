@@ -75,6 +75,25 @@ export const hardware = {
   }
 };
 
+// Some regional photographs use a different amount of white space around the
+// same CW keyboard. Map the key centers into their actual photographed frames.
+const fitCwToFrame = (frame,stageClass) => {
+  const source=[328,30,544,1140];
+  const [sx,sy,sw,sh]=source;
+  const [dx,dy,dw,dh]=frame;
+  const x=value=>dx+(value-sx)*dw/sw;
+  const y=value=>dy+(value-sy)*dh/sh;
+  return {
+    frame,stageClass,
+    screen:[x(hardware.cw.screen[0]),y(hardware.cw.screen[1]),hardware.cw.screen[2]*dw/sw,hardware.cw.screen[3]*dh/sh],
+    keys:hardware.cw.keys.map(([key,kx,ky])=>[key,x(kx),y(ky)])
+  };
+};
+hardware.cw_spain=fitCwToFrame([380,135,460,945],'cw-spain-stage');
+hardware.cw_us=fitCwToFrame([382,98,448,972],'cw-us-stage');
+hardware.cw_us.screen=[418,274,368,151];
+hardware.cw_japan={...hardware.cw,screen:[396,218,411,168]};
+
 hardware.ms_old = {
   frame:[340,20,520,960],stageClass:'legacy-ms-stage',screen:[411,165,378,120],
   keys:[
