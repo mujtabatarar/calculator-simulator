@@ -1,5 +1,7 @@
 # Product image sources
 
+The 50 photographs added for Sharp, Canon, Citizen, HP, Aurora, Deli, Olympia, Victor, MILAN, and Rebell are recorded individually in `BRAND_IMAGE_SOURCES.json`, including the product page, original image URL, and source dimensions. Citizen images come from a dedicated model distributor. Source resolution varies by publisher; no upscaled image is described as an original high-resolution photograph.
+
 The TI-30XS MultiView front photograph is [TI30XSMV.jpg by TraininteriorguyALT](https://commons.wikimedia.org/wiki/File:TI30XSMV.jpg), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original JPEG is used without modification.
 
 The 61 front views in `src/product-images/` were downloaded from Casio product pages on 10 October 2026. The 47 PNGs use the highest resolution original files available from those pages (1420 or 2000 pixels square). The 11 older JPEG products have lower resolution source photographs; their 1200-pixel Casio transforms are retained. The two new Spanish JPEG originals are 2000 pixels square, while the US fx-9910CW original is 1000 pixels square, the highest original supplied on its Casio page. The 1200-pixel card variants in `src/product-thumbnails/` are used on homepage cards to keep browsing responsive. The images have not been retouched. Each model page links back to its official product page. Check reuse rights before use outside the current educational simulator.

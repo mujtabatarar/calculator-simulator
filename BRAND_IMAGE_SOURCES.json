@@ -1,0 +1,552 @@
+[
+  {
+    "brand": "Aurora",
+    "name": "AX-501",
+    "slug": "ax-501",
+    "page": "https://www.aurora-europe.co.uk/spec_ax501.html",
+    "image": "https://www.aurora-europe.co.uk/images/products/ax501_sp.jpg",
+    "size": [
+      325,
+      414
+    ]
+  },
+  {
+    "brand": "Aurora",
+    "name": "AX-582BL",
+    "slug": "ax-582bl",
+    "page": "https://www.aurora-europe.co.uk/spec_ax582bl.html",
+    "image": "https://www.aurora-europe.co.uk/images/products/ax582bl_sp.jpg",
+    "size": [
+      325,
+      414
+    ]
+  },
+  {
+    "brand": "Aurora",
+    "name": "AX-595TV",
+    "slug": "ax-595tv",
+    "page": "https://www.aurora-europe.co.uk/spec_ax595tv.html",
+    "image": "https://www.aurora-europe.co.uk/images/products/ax595tv_sp.jpg",
+    "size": [
+      325,
+      414
+    ]
+  },
+  {
+    "brand": "Aurora",
+    "name": "AX-597W",
+    "slug": "ax-597w",
+    "page": "https://www.aurora-europe.co.uk/spec_ax597w.html",
+    "image": "https://www.aurora-europe.co.uk/images/products/ax597w_sp.jpg",
+    "size": [
+      323,
+      424
+    ]
+  },
+  {
+    "brand": "Aurora",
+    "name": "AX-600S",
+    "slug": "ax-600s",
+    "page": "https://www.aurora-europe.co.uk/spec_ax600s.html",
+    "image": "https://www.aurora-europe.co.uk/images/products/ax600s_sp.jpg",
+    "size": [
+      321,
+      433
+    ]
+  },
+  {
+    "brand": "Canon",
+    "name": "AS-120R",
+    "slug": "as-120r",
+    "page": "https://my.canon/en/consumer/as-120r/main/product",
+    "image": "https://my.canon/media/migration/shared/live/products/EN/as-120r-b1.png",
+    "size": [
+      362,
+      320
+    ]
+  },
+  {
+    "brand": "Canon",
+    "name": "AS-220RTS",
+    "slug": "as-220rts",
+    "page": "https://my.canon/en/consumer/as-220rts/main/product",
+    "image": "https://my.canon/media/migration/shared/live/products/EN/AS-220RTS-b1.png",
+    "size": [
+      362,
+      320
+    ]
+  },
+  {
+    "brand": "Canon",
+    "name": "F-570SG",
+    "slug": "f-570sg",
+    "page": "https://my.canon/en/consumer/f-570sg/main/product",
+    "image": "https://my.canon/media/migration/shared/live/products/EN/f-570sg_b1a.png",
+    "size": [
+      362,
+      320
+    ]
+  },
+  {
+    "brand": "Canon",
+    "name": "F-570X",
+    "slug": "f-570x",
+    "page": "https://my.canon/en/consumer/f-570x/main/product",
+    "image": "https://my.canon/media/image/2026/04/14/f7808a1c923f44bb8a209df560f1778b_F-570X-BK_no%20case%2001.png",
+    "size": [
+      362,
+      320
+    ]
+  },
+  {
+    "brand": "Canon",
+    "name": "F-789SGA",
+    "slug": "f-789sga",
+    "page": "https://my.canon/en/consumer/f-789sga/main/product",
+    "image": "https://my.canon/media/migration/shared/live/products/EN/F-789SGA-b1.png",
+    "size": [
+      362,
+      320
+    ]
+  },
+  {
+    "brand": "Citizen",
+    "name": "CT-666N",
+    "slug": "ct-666n",
+    "page": "https://citizenkalkulatory.com/product/citizen-ct-666n",
+    "image": "https://citizenkalkulatory.com/static/thumbnail/product/big/x52.png.pagespeed.ic.A_wOBT1QIN.png",
+    "size": [
+      600,
+      600
+    ]
+  },
+  {
+    "brand": "Citizen",
+    "name": "SR-135N",
+    "slug": "sr-135n",
+    "page": "https://citizenkalkulatory.com/product/citizen-sr-135n",
+    "image": "https://citizenkalkulatory.com/static/thumbnail/product/big/x13.png.pagespeed.ic.lh8qFznEo2.png",
+    "size": [
+      585,
+      585
+    ]
+  },
+  {
+    "brand": "Citizen",
+    "name": "SR-260N",
+    "slug": "sr-260n",
+    "page": "https://citizenkalkulatory.com/product/citizen-sr-260n",
+    "image": "https://citizenkalkulatory.com/static/thumbnail/product/big/x14.png.pagespeed.ic.MpPw4s249O.png",
+    "size": [
+      600,
+      600
+    ]
+  },
+  {
+    "brand": "Citizen",
+    "name": "SR-270N",
+    "slug": "sr-270n",
+    "page": "https://citizenkalkulatory.com/product/citizen-sr-270n",
+    "image": "https://citizenkalkulatory.com/static/thumbnail/product/big/x15.png.pagespeed.ic.yLYzjzQUYf.png",
+    "size": [
+      600,
+      600
+    ]
+  },
+  {
+    "brand": "Citizen",
+    "name": "SR-270X",
+    "slug": "sr-270x",
+    "page": "https://citizenkalkulatory.com/product/citizen-sr-270x",
+    "image": "https://citizenkalkulatory.com/static/thumbnail/product/big/x21.png.pagespeed.ic.RqPhp-c0dp.png",
+    "size": [
+      600,
+      600
+    ]
+  },
+  {
+    "brand": "Deli",
+    "name": "1700",
+    "slug": "1700",
+    "page": "https://www.deliworld.com/product/deli-1700-scientific-calculator.html",
+    "image": "https://www.deliworld.com/uploads/image/100139018-1700/1.jpg",
+    "size": [
+      800,
+      800
+    ]
+  },
+  {
+    "brand": "Deli",
+    "name": "1710",
+    "slug": "1710",
+    "page": "https://www.deliworld.com/product/deli-1710-scientific-calculator.html",
+    "image": "https://www.deliworld.com/uploads/image/100004039-1710/1.jpg",
+    "size": [
+      800,
+      800
+    ]
+  },
+  {
+    "brand": "Deli",
+    "name": "E1710",
+    "slug": "e1710",
+    "page": "https://www.deliworld.com/product/deli-e1710-scientific-calculator.html",
+    "image": "https://www.deliworld.com/uploads/image/100004060-E1710/1.jpg",
+    "size": [
+      1500,
+      1500
+    ]
+  },
+  {
+    "brand": "Deli",
+    "name": "E1720SR",
+    "slug": "e1720sr",
+    "page": "https://www.deliworld.com/product/deli-e1720sr-scientific-calculator1.html",
+    "image": "https://www.deliworld.com/uploads/image/20250411/deli-e1720-sr-scientific-calculator-white.webp",
+    "size": [
+      800,
+      800
+    ]
+  },
+  {
+    "brand": "Deli",
+    "name": "ED417PR",
+    "slug": "ed417pr",
+    "page": "https://www.deliworld.com/product/deli-ed417pr-scientific-calculator.html",
+    "image": "https://www.deliworld.com/uploads/image/20250411/deli-ed417pr-scientific-calculator.webp",
+    "size": [
+      800,
+      800
+    ]
+  },
+  {
+    "brand": "HP",
+    "name": "10s+",
+    "slug": "10s-plus",
+    "page": "https://hpcalcs.com/product/hp-10s-calculator/",
+    "image": "https://hpcalcs.com/wp-content/uploads/2021/10/HP10s_front.jpg",
+    "size": [
+      901,
+      1600
+    ]
+  },
+  {
+    "brand": "HP",
+    "name": "10sII",
+    "slug": "10sii",
+    "page": "https://hpcalcs.com/product/hp-10sii/",
+    "image": "https://hpcalcs.com/wp-content/uploads/2026/07/HP10sII_front_all.jpg",
+    "size": [
+      1419,
+      1600
+    ]
+  },
+  {
+    "brand": "HP",
+    "name": "15c Collector\u2019s Edition",
+    "slug": "15c-collectors-edition",
+    "page": "https://hpcalcs.com/product/hp-15c-collectors-edition/",
+    "image": "https://hpcalcs.com/wp-content/uploads/2023/05/15C-front.jpeg",
+    "size": [
+      599,
+      371
+    ]
+  },
+  {
+    "brand": "HP",
+    "name": "300s+",
+    "slug": "300s-plus",
+    "page": "https://hpcalcs.com/product/hp-300s-calculator/",
+    "image": "https://hpcalcs.com/wp-content/uploads/2021/10/HP300s_front.jpg",
+    "size": [
+      862,
+      1600
+    ]
+  },
+  {
+    "brand": "HP",
+    "name": "Prime G2",
+    "slug": "prime-g2",
+    "page": "https://hpcalcs.com/product/hp-prime-graphing-calculator/",
+    "image": "https://hpcalcs.com/wp-content/uploads/2021/10/Prime_New_Colors_EN.png",
+    "size": [
+      382,
+      799
+    ]
+  },
+  {
+    "brand": "MILAN",
+    "name": "M228 Acid Blue",
+    "slug": "m228-acid-blue",
+    "page": "https://www.milan.es/en/blister-pack-m228-scientific-calculator-acid-series-blue",
+    "image": "https://www.milan.es/cdnassets/productsImages/fa47ffac80e672238e59c2d93199137d00488580_159005bbl_02_adl.webp",
+    "size": [
+      1200,
+      1200
+    ]
+  },
+  {
+    "brand": "MILAN",
+    "name": "M228 Acid Yellow",
+    "slug": "m228-acid-yellow",
+    "page": "https://www.milan.es/en/blister-pack-m228-scientific-calculator-acid-series-yellow",
+    "image": "https://www.milan.es/cdnassets/productsImages/f6a6cb4f7cd60fbc0492a7f68693d9dabeb10b58_159005ybl_02_adl.webp",
+    "size": [
+      1200,
+      1200
+    ]
+  },
+  {
+    "brand": "MILAN",
+    "name": "M240 Silver",
+    "slug": "m240-silver",
+    "page": "https://www.milan.es/en/blister-pack-m240-scientific-calculator-silver-series",
+    "image": "https://www.milan.es/cdnassets/productsImages/c609529da202bde5a642ce441d81b79f5bf3e761_159110slbl_02_adl.webp",
+    "size": [
+      1200,
+      1200
+    ]
+  },
+  {
+    "brand": "MILAN",
+    "name": "M240 Sunset Pink",
+    "slug": "m240-sunset-pink",
+    "page": "https://www.milan.es/en/blister-pack-m240-scientific-calculator-sunset-series-pink-colour",
+    "image": "https://www.milan.es/cdnassets/productsImages/f808c4b00824fbb53b608f188e8ec460eb61b717_159110snpbl_02_adl.webp",
+    "size": [
+      1200,
+      1200
+    ]
+  },
+  {
+    "brand": "MILAN",
+    "name": "M240 Sunset Turquoise",
+    "slug": "m240-sunset-turquoise",
+    "page": "https://www.milan.es/en/blister-pack-m240-scientific-calculator-sunset-series-turquoise-colour",
+    "image": "https://www.milan.es/cdnassets/productsImages/0788af0e4f0c9046c90761cafd0219c427a667e5_159110sngrbl_02_adl.webp",
+    "size": [
+      1200,
+      1200
+    ]
+  },
+  {
+    "brand": "Olympia",
+    "name": "LCD 4112",
+    "slug": "lcd-4112",
+    "page": "https://www.olympia-vertrieb.de/en/products/office/calculators/desktop-calculators/olympia-lcd-4112.html",
+    "image": "https://www.olympia-vertrieb.de/fileadmin/produkte/rechner/tischrechner/lcd_4112/olympia_4112_01.jpg",
+    "size": [
+      1772,
+      1772
+    ]
+  },
+  {
+    "brand": "Olympia",
+    "name": "LCD 412",
+    "slug": "lcd-412",
+    "page": "https://www.olympia-vertrieb.de/en/products/office/calculators/desktop-calculators/olympia-lcd-412.html",
+    "image": "https://www.olympia-vertrieb.de/fileadmin/produkte/rechner/tischrechner/LCD_412/olympia-lcd-412-tischrechner-front.jpg",
+    "size": [
+      2000,
+      2000
+    ]
+  },
+  {
+    "brand": "Olympia",
+    "name": "LCD 416",
+    "slug": "lcd-416",
+    "page": "https://www.olympia-vertrieb.de/en/products/office/calculators/desktop-calculators/olympia-lcd-416.html",
+    "image": "https://www.olympia-vertrieb.de/fileadmin/produkte/rechner/tischrechner/LCD_416/olympia-lcd-416-tischrechner-front.jpg",
+    "size": [
+      2000,
+      2000
+    ]
+  },
+  {
+    "brand": "Olympia",
+    "name": "LCD 4312",
+    "slug": "lcd-4312",
+    "page": "https://www.olympia-vertrieb.de/en/products/office/calculators/desktop-calculators/olympia-lcd-4312.html",
+    "image": "https://www.olympia-vertrieb.de/fileadmin/produkte/rechner/tischrechner/lcd_4312/olympia_lcd_4312_01.jpg",
+    "size": [
+      1772,
+      1772
+    ]
+  },
+  {
+    "brand": "Olympia",
+    "name": "LCD 9210",
+    "slug": "lcd-9210",
+    "page": "https://www.olympia-vertrieb.de/en/products/office/calculators/scientific-calculators/olympia-lcd-9210.html",
+    "image": "https://www.olympia-vertrieb.de/fileadmin/produkte/rechner/LCD_9210/LCD_9219_klein.jpg",
+    "size": [
+      1281,
+      1281
+    ]
+  },
+  {
+    "brand": "Rebell",
+    "name": "SC2030",
+    "slug": "sc2030",
+    "page": "https://www.rebell4you.com/en/article/30-sc2030",
+    "image": "https://www.rebell4you.com/files/content/image/30-sc2030.jpg",
+    "size": [
+      369,
+      700
+    ]
+  },
+  {
+    "brand": "Rebell",
+    "name": "SC2040",
+    "slug": "sc2040",
+    "page": "https://www.rebell4you.com/en/content/id/37-sc2040",
+    "image": "https://www.rebell4you.com/files/content/image/37-sc2040.jpg",
+    "size": [
+      354,
+      700
+    ]
+  },
+  {
+    "brand": "Rebell",
+    "name": "SC2060S",
+    "slug": "sc2060s",
+    "page": "https://www.rebell4you.com/en/article/91-sc2060s",
+    "image": "https://www.rebell4you.com/files/content/image/91-sc2060s.jpg",
+    "size": [
+      348,
+      700
+    ]
+  },
+  {
+    "brand": "Rebell",
+    "name": "SC2080S",
+    "slug": "sc2080s",
+    "page": "https://www.rebell4you.com/en/article/88-sc2080s",
+    "image": "https://www.rebell4you.com/files/content/image/88-sc2080s.jpg",
+    "size": [
+      346,
+      699
+    ]
+  },
+  {
+    "brand": "Rebell",
+    "name": "SDC 412",
+    "slug": "sdc-412",
+    "page": "https://www.rebell4you.com/en/category/19-office-line",
+    "image": "https://www.rebell4you.com/files/content/image/57-sdc412.jpg",
+    "size": [
+      572,
+      700
+    ]
+  },
+  {
+    "brand": "Sharp",
+    "name": "EL-506TSBBW",
+    "slug": "el-506tsbbw",
+    "page": "https://sharpcalculators.com/products/el506tsbbw",
+    "image": "http://sharpcalculators.com/cdn/shop/products/EL506TSBBW_1.jpg?v=1670455630",
+    "size": [
+      2000,
+      2000
+    ]
+  },
+  {
+    "brand": "Sharp",
+    "name": "EL-509TS",
+    "slug": "el-509ts",
+    "page": "https://global.sharp/products/calculators/sc_calculator/el-509ts/index.html",
+    "image": "https://global.sharp/products/calculators/sc_calculator/el-509ts/img/EL-509TS-GY.jpg",
+    "size": [
+      1266,
+      2543
+    ]
+  },
+  {
+    "brand": "Sharp",
+    "name": "EL-W506T",
+    "slug": "el-w506t",
+    "page": "https://global.sharp/products/calculators/sc_calculator/el-w506t/index.html",
+    "image": "https://global.sharp/products/calculators/sc_calculator/el-w506t/img/EL-W506T.jpg",
+    "size": [
+      697,
+      1429
+    ]
+  },
+  {
+    "brand": "Sharp",
+    "name": "EL-W516TBSL",
+    "slug": "el-w516tbsl",
+    "page": "https://sharpcalculators.com/products/elw516tbsl",
+    "image": "http://sharpcalculators.com/cdn/shop/products/ELW516TBSL_1.jpg?v=1670455655",
+    "size": [
+      2000,
+      2000
+    ]
+  },
+  {
+    "brand": "Sharp",
+    "name": "EL-W535TGBBL",
+    "slug": "el-w535tgbbl",
+    "page": "https://sharpcalculators.com/products/elw535tgbbl",
+    "image": "http://sharpcalculators.com/cdn/shop/products/ELW535TGBBL_1.jpg?v=1670455700",
+    "size": [
+      2000,
+      2000
+    ]
+  },
+  {
+    "brand": "Victor",
+    "name": "1208-2",
+    "slug": "1208-2",
+    "page": "https://victortech.com/products/victor-12-digit-compact-commercial-printing-calculator",
+    "image": "http://victortech.com/cdn/shop/files/victor-12-digit-compact-commercial-printing-calculator-1.png",
+    "size": [
+      660,
+      660
+    ]
+  },
+  {
+    "brand": "Victor",
+    "name": "2140",
+    "slug": "2140",
+    "page": "https://victortech.com/products/victor-12-digit-desktop-calculator",
+    "image": "http://victortech.com/cdn/shop/files/victor-12-digit-desktop-calculator-1.png",
+    "size": [
+      660,
+      660
+    ]
+  },
+  {
+    "brand": "Victor",
+    "name": "6400",
+    "slug": "6400",
+    "page": "https://victortech.com/products/victor-professional-desktop-calculator",
+    "image": "http://victortech.com/cdn/shop/files/victor-professional-desktop-calculator-8.png",
+    "size": [
+      660,
+      660
+    ]
+  },
+  {
+    "brand": "Victor",
+    "name": "6500",
+    "slug": "6500",
+    "page": "https://victortech.com/products/victor-12-digit-executive-desktop-financial-calculator-with-loan-wizard",
+    "image": "http://victortech.com/cdn/shop/files/victor-12-digit-executive-desktop-financial-calculator-with-loan-wizard-3.png",
+    "size": [
+      660,
+      660
+    ]
+  },
+  {
+    "brand": "Victor",
+    "name": "6700",
+    "slug": "6700",
+    "page": "https://victortech.com/products/victor-16-digit-extra-large-desktop-calculator",
+    "image": "http://victortech.com/cdn/shop/files/victor-16-digit-extra-large-desktop-calculator-1.png",
+    "size": [
+      660,
+      660
+    ]
+  }
+]

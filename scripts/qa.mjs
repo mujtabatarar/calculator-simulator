@@ -4,13 +4,15 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { models, pathFor } from '../src/models.js';
 import { hardware, hardwareFamily } from '../src/hardware.js';
+import { languages, localizedPath } from '../src/i18n.js';
 
 const root = new URL('../',import.meta.url).pathname;
 const dist = join(root,'dist');
 const urls = new Set();
 const photoHashes = new Set();
 assert.equal(models.filter(model=>model.brand==='Casio').length,61,'Expected 61 Casio models');
-assert.equal(models.length,62,'Expected 62 total model pages');
+assert.equal(models.length,112,'Expected 112 total model pages');
+for (const brand of ['Sharp','Canon','Citizen','HP','Aurora','Deli','Olympia','Victor','MILAN','Rebell']) assert.equal(models.filter(model=>model.brand===brand).length,5,`Expected five ${brand} models`);
 for (const model of models) {
   const url=pathFor(model);
   assert.ok(!urls.has(url),`Duplicate route: ${url}`); urls.add(url);
@@ -51,7 +53,7 @@ for (const model of models) {
     for (const key of ['0','1','2','3','4','5','6','7','8','9','+','−','×','÷','ac','del','=']) assert.ok(keys.has(key),`${url}: missing ${key} hotspot`);
     const [left,top,width,height]=map.frame || [328,30,544,1140];
     for (const [key,x,y] of map.keys) assert.ok(x>=left&&x<=left+width&&y>=top&&y<=top+height,`${url}: ${key} hotspot outside photographed calculator`);
-  } else {
+  } else if (model.brandSlug==='texas-instruments') {
     const filename=`${model.slug}.jpg`;
     const image=await readFile(join(dist,'product-images',filename));
     assert.equal(image.readUInt16BE(0),0xffd8,`${filename}: invalid JPEG`);
@@ -60,6 +62,16 @@ for (const model of models) {
     assert.ok(html.includes('TraininteriorguyALT')&&html.includes('CC BY 4.0'),`${url}: attribution is missing`);
     const map=hardware[hardwareFamily(model)];
     for (const [key,x,y] of map.keys) assert.ok(x>=0&&x<=946&&y>=0&&y<=2048,`${url}: ${key} hotspot outside photograph`);
+  } else {
+    const filename=`${model.slug}.png`;
+    const image=await readFile(join(dist,'product-images',filename));
+    assert.equal(image.subarray(1,4).toString(),'PNG',`${filename}: invalid product image`);
+    assert.ok(image.readUInt32BE(16)>=180 && image.readUInt32BE(20)>=180,`${filename}: photo is too small`);
+    const thumb=await readFile(join(dist,'product-thumbnails',`${model.slug}.jpg`));
+    assert.equal(thumb.readUInt16BE(0),0xffd8,`${filename}: invalid thumbnail`);
+    assert.ok(html.includes('class="reference-photo"')&&html.includes(`/product-images/${filename}`),`${url}: independent product photograph is missing`);
+    assert.ok(html.includes(model.reference),`${url}: source attribution is missing`);
+    assert.ok(!html.includes('hardware-stage'),`${url}: an unverified photo key map must not be used`);
   }
   assert.ok((await stat(file)).size>3000);
   assert.ok(html.includes('id="sound-toggle"'),`${url}: sound toggle is missing`);
@@ -71,8 +83,19 @@ assert.ok(home.includes('id="model-search"'),'Homepage search is missing');
 for(const model of models) assert.ok(home.includes(pathFor(model)),`Homepage missing ${model.name}`);
 for(const model of models.filter(model=>model.brand==='Casio')) assert.ok(home.includes(`/${(model.imageExt || 'png')==='png'||model.thumbnailExt?'product-thumbnails':'product-images'}/${model.slug}.${model.imageExt || 'png'}`),`Homepage missing ${model.name} photograph`);
 assert.ok(home.includes('/product-images/ti-30xs-multiview.jpg'),'Homepage missing TI photograph');
+for (const model of models.filter(model=>model.photoStrategy)) assert.ok(home.includes(`/product-thumbnails/${model.slug}.jpg`),`Homepage missing ${model.brand} ${model.name} thumbnail`);
 const sitemap=await readFile(join(dist,'sitemap.xml'),'utf8');
-for(const path of ['/',...models.map(pathFor)]) assert.ok(sitemap.includes(`https://simulator.zeepora.com${path}`));
+for(const path of ['/',...models.map(pathFor)]) for (const [locale] of languages) {
+  const local=localizedPath(locale,path);
+  assert.ok(sitemap.includes(`https://simulator.zeepora.com${local}`),`Sitemap missing ${local}`);
+  const file=join(dist,local,'index.html');
+  const html=await readFile(file,'utf8');
+  assert.ok(html.includes(`<html lang="${locale}"`),`${local}: incorrect language`);
+  assert.ok(html.includes(`rel="canonical" href="https://simulator.zeepora.com${local}"`),`${local}: incorrect canonical`);
+  assert.ok(html.includes('id="language-switcher"'),`${local}: language menu missing`);
+  for (const [alternate] of languages) assert.ok(html.includes(`hreflang="${alternate}" href="https://simulator.zeepora.com${localizedPath(alternate,path)}"`),`${local}: missing ${alternate} alternate`);
+  if (locale==='ar'||locale==='ur') assert.ok(html.includes('dir="rtl"'),`${local}: missing RTL direction`);
+}
 assert.ok((await readFile(join(dist,'robots.txt'),'utf8')).includes('Sitemap:'));
 assert.ok((await readFile(join(dist,'llms.txt'),'utf8')).includes('does not claim exact hardware emulation'));
-console.log(`QA passed: ${models.length} photographed model routes, 61 unique Casio front views, key maps, homepage, source links and crawl files.`);
+console.log(`QA passed: ${models.length} model routes across ${languages.length} languages, 50 new source-linked photographs, 61 unique Casio front views, core controls and crawl files.`);

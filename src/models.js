@@ -1,3 +1,5 @@
+import { brandModels } from './brand-models.js';
+
 export const models = [
   {
     brand: 'Casio', brandSlug: 'casio', slug: 'fx-991es-plus-2', name: 'fx-991ES PLUS-2',
@@ -173,3 +175,4 @@ const nextTenClassWiz = [
   };
 });
 models.splice(-1,0,...nextTenClassWiz);
+models.push(...brandModels);

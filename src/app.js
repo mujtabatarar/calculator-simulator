@@ -1,4 +1,10 @@
 import { evaluate, formatResult } from './engine.js';
+import { t } from './i18n.js';
+
+const locale = document.documentElement.lang || 'en';
+document.querySelector('#language-switcher')?.addEventListener('change', event => {
+  window.location.assign(event.target.value);
+});
 
 const track = document.querySelector('#model-track');
 document.querySelector('#slide-prev')?.addEventListener('click', () => track.scrollBy({left:-track.clientWidth*.75,behavior:'smooth'}));
@@ -11,7 +17,7 @@ search?.addEventListener('input', () => {
     card.hidden = !card.dataset.search.includes(query);
     if (!card.hidden) visible++;
   }
-  document.querySelector('#model-count').textContent = `${visible} model${visible===1?'':'s'}`;
+  document.querySelector('#model-count').textContent = `${visible} ${t(locale,visible===1?'model':'models')}`;
   track.scrollLeft = 0;
 });
 
@@ -34,8 +40,8 @@ if (calculator) {
   const syncSoundToggle = () => {
     if (!soundToggle) return;
     soundToggle.setAttribute('aria-pressed',String(soundEnabled));
-    soundToggle.setAttribute('aria-label',soundEnabled?'Mute calculator key sounds':'Enable calculator key sounds');
-    soundToggle.innerHTML = `${soundEnabled?'Sound on':'Sound off'} <span aria-hidden="true">${soundEnabled?'♪':'×'}</span>`;
+    soundToggle.setAttribute('aria-label',t(locale,soundEnabled?'Mute calculator key sounds':'Enable calculator key sounds'));
+    soundToggle.innerHTML = `${t(locale,soundEnabled?'Sound on':'Sound off')} <span aria-hidden="true">${soundEnabled?'♪':'×'}</span>`;
   };
   syncSoundToggle();
   soundToggle?.addEventListener('click',()=>{
@@ -76,7 +82,7 @@ if (calculator) {
     } catch { /* Audio is optional when a browser blocks playback. */ }
   };
   const paint = () => { expressionEl.textContent = expression || '0'; angleEl.textContent=angle; };
-  const showStatus = text => { statusEl.textContent=text; };
+  const showStatus = text => { statusEl.textContent=t(locale,text); };
   const append = value => {
     if (justCalculated && /^[\d.π(]|^(sin|cos|tan|asin|acos|atan|log|ln|sqrt|ans)/.test(value)) expression='';
     justCalculated=false; expression+=value; paint(); showStatus('Ready');
@@ -162,5 +168,5 @@ if (calculator) {
     else if (event.key==='^') press('pow');
     else if (['+','(',')'].includes(event.key)) press(event.key);
   });
-  document.querySelector('#clear-history')?.addEventListener('click',()=>{history=[];historyEl.innerHTML='<li class="empty-history">No calculations yet. Try 12 × 8.</li>';});
+  document.querySelector('#clear-history')?.addEventListener('click',()=>{history=[];historyEl.innerHTML='';const empty=document.createElement('li');empty.className='empty-history';empty.textContent=t(locale,'No calculations yet. Try 12 × 8.');historyEl.append(empty);});
 }

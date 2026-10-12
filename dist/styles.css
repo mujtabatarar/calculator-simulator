@@ -89,3 +89,19 @@ body{background:#f5f7fb}
 @media(max-width:950px){.hero{grid-template-columns:1fr}.hero-copy{padding:65px 7vw 60px}.hero-art{min-height:460px}.hero-photo{top:0}.hero-photo-front{left:27%;transform:rotate(-9deg) scale(.8)}.hero-photo-back{left:51%;transform:rotate(13deg) scale(.74)}}
 @media(max-width:620px){.site-header{height:68px}.hero-copy{padding:64px 24px 48px}.hero h1{font-size:clamp(49px,12vw,66px);letter-spacing:-3.8px}.hero-facts{margin-top:44px}.hero-art{min-height:380px}.hero-photo{width:185px;height:390px;top:-6%}.hero-photo-front{left:15%;transform:rotate(-9deg) scale(.88)}.hero-photo-back{left:45%;transform:rotate(13deg) scale(.8)}.hero-art-caption{right:5%;bottom:5%;padding:11px 13px}.hero-art-caption strong{font-size:14px}.model-hero{padding:12px 16px 72px;gap:25px}.model-copy{padding:14px 8px 0}.model-copy h1{font-size:clamp(49px,12vw,64px);letter-spacing:-3px}.simulator-wrap{padding:14px 10px 22px;border-radius:22px}.simulator-toolbar{padding:2px 7px 12px}.sound-toggle{padding:8px 12px}.model-page .hardware-calculator{width:min(100%,430px)}.model-photo{height:260px}.breadcrumb{padding:17px 24px}.detail-section,.history-section{padding:70px 24px}.feature-list{border-radius:17px}}
 .model-page .site-header{background:#fff;color:#17243c}
+
+/* Locale navigation and reference photographs for the expanded brand catalog. */
+.site-header{gap:20px}
+.site-header nav{margin-inline-start:auto}
+.language-picker{display:flex;align-items:center;gap:7px;border:1px solid #dce3f2;border-radius:10px;padding:7px 9px;background:#fff;color:#24365f;white-space:nowrap;font-size:13px}
+.language-picker select{border:0;background:transparent;color:inherit;font:600 13px 'DM Sans',sans-serif;max-width:116px;cursor:pointer;outline-offset:3px}
+.reference-photo{margin:0 0 22px;background:radial-gradient(circle at center,#f6f8ff,#eaf0fc);border:1px solid #e5ebf7;border-radius:18px;min-height:315px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.reference-photo img{display:block;max-width:100%;width:auto;height:auto;max-height:355px;object-fit:contain;filter:drop-shadow(11px 16px 12px #25365a30)}
+.reference-photo figcaption{margin-top:12px;text-align:center;font-size:11px;color:#71819d}
+.brand-preview .calculator{margin-inline:auto;box-shadow:12px 20px 35px #131f3530}
+.brand-preview .simulator-wrap{max-width:650px}
+.brand-preview .model-photo img{width:100%;height:100%;object-fit:contain}
+html[dir="rtl"] .screen,html[dir="rtl"] .hardware-screen,html[dir="rtl"] .calc-key{direction:ltr}
+html[dir="rtl"] .model-track{direction:ltr}
+html[dir="rtl"] .model-card{direction:rtl}
+@media(max-width:700px){.site-header nav{gap:13px}.language-picker{padding:6px}.language-picker span{display:none}.language-picker select{max-width:82px}.site-header{gap:9px}.site-header .logo{font-size:18px}.site-header nav{font-size:11px}.reference-photo{min-height:250px}.reference-photo img{max-height:280px}}
