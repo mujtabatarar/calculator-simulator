@@ -6,20 +6,48 @@ document.querySelector('#language-switcher')?.addEventListener('change', event =
   window.location.assign(event.target.value);
 });
 
-const track = document.querySelector('#model-track');
-document.querySelector('#slide-prev')?.addEventListener('click', () => track.scrollBy({left:-track.clientWidth*.75,behavior:'smooth'}));
-document.querySelector('#slide-next')?.addEventListener('click', () => track.scrollBy({left:track.clientWidth*.75,behavior:'smooth'}));
+const directory = document.querySelector('#model-directory');
 const search = document.querySelector('#model-search');
-search?.addEventListener('input', () => {
-  const query = search.value.trim().toLowerCase();
-  let visible = 0;
-  for (const card of track.querySelectorAll('.model-card')) {
-    card.hidden = !card.dataset.search.includes(query);
-    if (!card.hidden) visible++;
-  }
-  document.querySelector('#model-count').textContent = `${visible} ${t(locale,visible===1?'model':'models')}`;
-  track.scrollLeft = 0;
-});
+if (directory && search) {
+  const brandButtons = [...document.querySelectorAll('.brand-filter')];
+  const groups = [...directory.querySelectorAll('.brand-group')];
+  const count = document.querySelector('#model-count');
+  const empty = document.querySelector('#model-empty');
+  const clear = document.querySelector('#clear-filters');
+  let brand = 'all';
+  const normalize = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const applyFilters = () => {
+    const query = normalize(search.value.trim());
+    let visible = 0;
+    for (const group of groups) {
+      let inGroup = 0;
+      for (const card of group.querySelectorAll('.model-card')) {
+        card.hidden = (brand !== 'all' && group.dataset.brandGroup !== brand) || !normalize(card.dataset.search).includes(query);
+        if (!card.hidden) { visible++; inGroup++; }
+      }
+      group.hidden = inGroup === 0;
+      group.querySelector('.brand-group-count').textContent = `${inGroup} ${t(locale,inGroup===1?'model':'models')}`;
+    }
+    count.textContent = `${visible} ${t(locale,visible===1?'model':'models')}`;
+    empty.hidden = visible !== 0;
+    clear.hidden = brand === 'all' && !query;
+  };
+  for (const button of brandButtons) button.addEventListener('click', () => {
+    brand = button.dataset.brand;
+    for (const choice of brandButtons) choice.setAttribute('aria-pressed',String(choice === button));
+    applyFilters();
+  });
+  search.addEventListener('input',applyFilters);
+  clear.addEventListener('click',() => {
+    search.value = '';
+    brand = 'all';
+    for (const choice of brandButtons) choice.setAttribute('aria-pressed',String(choice.dataset.brand === 'all'));
+    applyFilters();
+    search.focus();
+  });
+  document.querySelector('#empty-reset')?.addEventListener('click',() => clear.click());
+  applyFilters();
+}
 
 const calculator = document.querySelector('[data-calculator]');
 if (calculator) {

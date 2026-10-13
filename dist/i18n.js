@@ -68,7 +68,19 @@ const extraKeys = [
   'Product image source','Citizen model distributor','Main navigation','Language',
   'Independent educational project, not affiliated with or endorsed by the manufacturer.'
 ];
-export const t = (locale,phrase) => translations[locale]?.[phrase] || longerCopy[locale]?.[longerKeys.indexOf(phrase)] || extra[locale]?.[extraKeys.indexOf(phrase)] || phrase;
+const directoryKeys = ['Search by model or company...','Filter by company','All companies','Clear filters','No models found.','Try another model name or company.'];
+const directoryRows = {
+  es: ['Busca por modelo o empresa...','Filtrar por empresa','Todas las empresas','Borrar filtros','No se encontraron modelos.','Prueba con otro modelo o empresa.'],
+  ja: ['モデル名やメーカー名で検索...','メーカーで絞り込む','すべてのメーカー','絞り込みを解除','モデルが見つかりません。','別のモデル名またはメーカー名を試してください。'],
+  ar: ['ابحث حسب الطراز أو الشركة...','تصفية حسب الشركة','كل الشركات','مسح عوامل التصفية','لم يتم العثور على طرازات.','جرّب اسم طراز أو شركة أخرى.'],
+  fr: ['Rechercher par modèle ou fabricant...','Filtrer par fabricant','Tous les fabricants','Effacer les filtres','Aucun modèle trouvé.','Essayez un autre modèle ou fabricant.'],
+  de: ['Nach Modell oder Hersteller suchen...','Nach Hersteller filtern','Alle Hersteller','Filter löschen','Keine Modelle gefunden.','Versuche einen anderen Modell- oder Herstellernamen.'],
+  pt: ['Buscar por modelo ou fabricante...','Filtrar por fabricante','Todos os fabricantes','Limpar filtros','Nenhum modelo encontrado.','Tente outro modelo ou fabricante.'],
+  it: ['Cerca per modello o produttore...','Filtra per produttore','Tutti i produttori','Cancella filtri','Nessun modello trovato.','Prova un altro modello o produttore.'],
+  ur: ['ماڈل یا کمپنی کے نام سے تلاش کریں...','کمپنی کے لحاظ سے فلٹر کریں','تمام کمپنیاں','فلٹر صاف کریں','کوئی ماڈل نہیں ملا۔','کسی اور ماڈل یا کمپنی کا نام آزمائیں۔']
+};
+const directoryCopy = Object.fromEntries(Object.entries(directoryRows).map(([locale,row])=>[locale,Object.fromEntries(directoryKeys.map((key,i)=>[key,row[i]]))]));
+export const t = (locale,phrase) => translations[locale]?.[phrase] || longerCopy[locale]?.[longerKeys.indexOf(phrase)] || extra[locale]?.[extraKeys.indexOf(phrase)] || directoryCopy[locale]?.[phrase] || phrase;
 export const localizedPath = (locale,path) => locale==='en'?path:`/${locale}${path}`;
 export const modelDescription = (locale,m) => locale==='en'?m.description:({
   es:`Explora ${m.brand} ${m.name} con una foto del producto y un simulador de cálculo interactivo. Las funciones específicas del modelo siguen en desarrollo.`,

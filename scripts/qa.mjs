@@ -80,6 +80,18 @@ for (const model of models) {
 assert.equal(photoHashes.size,61,'Every Casio model needs its own distinct front photograph');
 const home=await readFile(join(dist,'index.html'),'utf8');
 assert.ok(home.includes('id="model-search"'),'Homepage search is missing');
+assert.ok(home.includes('id="model-directory"'),'Vertical model directory is missing');
+assert.ok(!home.includes('id="slide-next"')&&!home.includes('id="slide-prev"'),'Horizontal carousel controls remain');
+assert.equal((home.match(/class="model-card"/g)||[]).length,models.length,'Directory must list every model');
+for (const brand of new Set(models.map(model=>model.brandSlug))) {
+  assert.ok(home.includes(`data-brand="${brand}"`),`Company filter missing: ${brand}`);
+  assert.ok(home.includes(`data-brand-group="${brand}"`),`Company group missing: ${brand}`);
+}
+for (const locale of ['es','ja','ar','fr','de','pt','it','ur']) {
+  const localizedHome=await readFile(join(dist,locale,'index.html'),'utf8');
+  assert.ok(localizedHome.includes('id="model-directory"'),`${locale}: model directory is missing`);
+  assert.ok(!localizedHome.includes('Search by model or company...'),`${locale}: search placeholder is untranslated`);
+}
 for(const model of models) assert.ok(home.includes(pathFor(model)),`Homepage missing ${model.name}`);
 for(const model of models.filter(model=>model.brand==='Casio')) assert.ok(home.includes(`/${(model.imageExt || 'png')==='png'||model.thumbnailExt?'product-thumbnails':'product-images'}/${model.slug}.${model.imageExt || 'png'}`),`Homepage missing ${model.name} photograph`);
 assert.ok(home.includes('/product-images/ti-30xs-multiview.jpg'),'Homepage missing TI photograph');

@@ -105,3 +105,38 @@ html[dir="rtl"] .screen,html[dir="rtl"] .hardware-screen,html[dir="rtl"] .calc-k
 html[dir="rtl"] .model-track{direction:ltr}
 html[dir="rtl"] .model-card{direction:rtl}
 @media(max-width:700px){.site-header nav{gap:13px}.language-picker{padding:6px}.language-picker span{display:none}.language-picker select{max-width:82px}.site-header{gap:9px}.site-header .logo{font-size:18px}.site-header nav{font-size:11px}.reference-photo{min-height:250px}.reference-photo img{max-height:280px}}
+
+/* The full catalog reads down the page, grouped by company. */
+.models-section{padding-block:88px 110px}
+.model-toolbar{display:grid;grid-template-columns:auto minmax(220px,1fr) auto auto;align-items:center;gap:14px;margin:34px 0 25px;padding:18px 20px;background:#fff;border:1px solid #e0e6f0;border-radius:18px;box-shadow:0 8px 30px #25375b0b}
+.model-toolbar label{font-size:14px;color:#243653}
+.model-toolbar input{width:100%;max-width:600px;margin:0}
+.model-toolbar #model-count{margin:0;color:#53647c;font-size:13px;font-weight:700}
+#clear-filters,.model-empty button{border:0;background:#eef1ff;color:#334ac5;border-radius:9px;padding:11px 14px;cursor:pointer;font-size:12px;font-weight:700}
+#clear-filters:hover,.model-empty button:hover{background:#e1e7ff}
+.filter-heading{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#596981;margin:0 0 12px}
+.brand-filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:37px}
+.brand-filter{display:inline-flex;align-items:center;gap:8px;border:1px solid #dbe2ed;border-radius:999px;background:#fff;color:#35445e;padding:10px 14px;cursor:pointer;font-size:13px;font-weight:700;line-height:1.15;transition:background .15s,border-color .15s,color .15s}
+.brand-filter:hover{border-color:#8997ed;background:#f5f6ff}
+.brand-filter[aria-pressed="true"]{background:#334bd4;border-color:#334bd4;color:#fff}
+.brand-filter span{font-size:11px;opacity:.73}
+.model-directory{display:grid;gap:45px;min-width:0}
+.brand-group{min-width:0}
+.brand-group-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:14px;margin-bottom:10px;border-bottom:1px solid #d9e0e9}
+.brand-group-heading h3{font:700 clamp(23px,2.5vw,32px) 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:0}
+.brand-group-count{color:#748096;font-size:12px;font-weight:700;white-space:nowrap}
+.model-list{display:grid;gap:10px}
+.model-list .model-card{display:grid;grid-template-columns:94px minmax(0,1fr) 42px;align-items:center;gap:20px;width:100%;min-height:113px;padding:9px 20px 9px 9px;border-radius:16px;box-shadow:0 3px 14px #17243c07;scroll-snap-align:unset}
+.model-list .model-card:hover{transform:translateY(-2px);box-shadow:0 9px 24px #17243c16}
+.model-list .model-photo{width:94px;height:94px;margin:0;background:#f3f6fb;border-radius:11px}
+.model-list .model-photo img{width:100%;height:100%;object-fit:contain;max-width:100%;padding:4px}
+.card-details{min-width:0}
+.card-details .brand-tag{display:inline-block;padding:0;background:none;color:#5266b9;font-size:10px}
+.card-details h4{font:700 clamp(17px,2vw,21px) 'Space Grotesk',sans-serif;letter-spacing:-.025em;margin:4px 0;overflow-wrap:anywhere}
+.card-details small{color:#778499;font-size:12px}
+.model-list .round-arrow{justify-self:end}
+.model-empty{text-align:center;background:#fff;border:1px dashed #bcc7df;border-radius:19px;padding:48px 20px;color:#263957}
+.model-empty strong{font:700 24px 'Space Grotesk',sans-serif}
+.model-empty p{color:#708098;margin:10px 0 20px}
+[hidden]{display:none!important}
+@media(max-width:700px){.models-section{padding:64px 20px 80px}.model-toolbar{grid-template-columns:1fr auto;gap:10px;padding:15px}.model-toolbar label{grid-column:1/-1}.model-toolbar input{grid-column:1/-1;grid-row:2}.model-toolbar #model-count{grid-column:1;grid-row:3}.model-toolbar #clear-filters{grid-column:2;grid-row:3}.brand-filters{gap:7px}.brand-filter{padding:9px 11px;font-size:12px}.model-list .model-card{grid-template-columns:76px minmax(0,1fr) 30px;gap:11px;min-height:92px;padding:7px 10px 7px 7px}.model-list .model-photo{width:76px;height:76px}.model-list .round-arrow{width:28px;height:28px;font-size:14px}.card-details h4{font-size:16px}.card-details small{font-size:11px}}
