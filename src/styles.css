@@ -140,3 +140,13 @@ html[dir="rtl"] .model-card{direction:rtl}
 .model-empty p{color:#708098;margin:10px 0 20px}
 [hidden]{display:none!important}
 @media(max-width:700px){.models-section{padding:64px 20px 80px}.model-toolbar{grid-template-columns:1fr auto;gap:10px;padding:15px}.model-toolbar label{grid-column:1/-1}.model-toolbar input{grid-column:1/-1;grid-row:2}.model-toolbar #model-count{grid-column:1;grid-row:3}.model-toolbar #clear-filters{grid-column:2;grid-row:3}.brand-filters{gap:7px}.brand-filter{padding:9px 11px;font-size:12px}.model-list .model-card{grid-template-columns:76px minmax(0,1fr) 30px;gap:11px;min-height:92px;padding:7px 10px 7px 7px}.model-list .model-photo{width:76px;height:76px}.model-list .round-arrow{width:28px;height:28px;font-size:14px}.card-details h4{font-size:16px}.card-details small{font-size:11px}}
+
+/* Featured calculator portraits: a pink ClassWiz and the black JP900CW. */
+.hero-art{background:radial-gradient(circle at 28% 22%,#ffe6f1 0,#e1d5f2 38%,#9cafe2 100%)}
+.hero-glow{box-shadow:0 0 0 90px #ffffff1c,0 0 0 190px #ffffff10}
+.hero-photo img{height:auto}
+.hero-photo-back{left:49%;top:13%;transform:rotate(11deg) scale(.94);opacity:1}
+.hero-photo-front{left:20%;top:8%;transform:rotate(-8deg)}
+@media(max-width:1050px){.hero-photo-front{left:15%}.hero-photo-back{left:47%}}
+@media(max-width:950px){.hero-photo-front{left:25%;transform:rotate(-8deg) scale(.8)}.hero-photo-back{left:51%;transform:rotate(11deg) scale(.76)}}
+@media(max-width:620px){.hero-art{min-height:480px}.hero-photo{top:3%}.hero-photo-front{left:10%;transform:rotate(-8deg) scale(.88)}.hero-photo-back{left:46%;transform:rotate(11deg) scale(.8)}}

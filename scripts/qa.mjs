@@ -79,6 +79,8 @@ for (const model of models) {
 }
 assert.equal(photoHashes.size,61,'Every Casio model needs its own distinct front photograph');
 const home=await readFile(join(dist,'index.html'),'utf8');
+for (const image of ['fx-991cw-pk.png','fx-jp900cw.png']) assert.ok(home.includes(`/product-images/${image}`),`Hero is missing ${image}`);
+assert.ok(!home.includes('class="hero-photo hero-photo-back"><img src="/product-thumbnails/fx-991ex.png"'),'Previous hero photograph remains');
 assert.ok(home.includes('id="model-search"'),'Homepage search is missing');
 assert.ok(home.includes('id="model-directory"'),'Vertical model directory is missing');
 assert.ok(!home.includes('id="slide-next"')&&!home.includes('id="slide-prev"'),'Horizontal carousel controls remain');
