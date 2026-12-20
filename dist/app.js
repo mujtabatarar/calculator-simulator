@@ -149,7 +149,7 @@ if (calculator) {
       shift=false;
       calculator.querySelector('[data-key="shift"]')?.classList.remove('shift-active');
     }
-    if (/^[0-9.]$/.test(key)) return append(key);
+    if (/^[0-9.]$/.test(key)||key==='00') return append(key);
     if (['+','−','×','÷','(',')','π'].includes(key)) return append(key);
     if (key==='e'||key==='%') return append(key);
     if (key==='pow') return append('^');

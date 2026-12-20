@@ -4,7 +4,9 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { models, pathFor } from '../src/models.js';
 import { hardware, hardwareFamily } from '../src/hardware.js';
+import { photoHardware } from '../src/photo-hardware.js';
 import { languages, localizedPath } from '../src/i18n.js';
+import { seoCopy } from '../src/seo-content.js';
 
 const root = new URL('../',import.meta.url).pathname;
 const dist = join(root,'dist');
@@ -21,6 +23,11 @@ for (const model of models) {
   const file=join(dist,url,'index.html');
   const html=await readFile(file,'utf8');
   for (const expected of [model.name,'data-calculator','rel="canonical"','application/ld+json','Available now','In development']) assert.ok(html.includes(expected),`${url}: missing ${expected}`);
+  assert.equal((html.match(/data-calculator/g)||[]).length,1,`${url}: a second interactive calculator was rendered`);
+  assert.equal((html.match(/class="hardware-stage /g)||[]).length,1,`${url}: the pictured calculator must contain the controls`);
+  assert.ok(!html.includes('class="key-grid"')&&!html.includes('class="reference-photo"'),`${url}: a separate generic calculator remains`);
+  assert.ok(html.includes('class="model-guide"') && html.includes(`Can I use the ${model.brand} ${model.name} online?`),`${url}: useful model answers are missing`);
+  assert.ok(html.includes(`href="/${model.brandSlug}/"`),`${url}: brand discovery link is missing`);
   if (model.brand==='Casio') {
     const extension=model.imageExt || 'png';
     const filename=`${model.slug}.${extension}`;
@@ -69,9 +76,16 @@ for (const model of models) {
     assert.ok(image.readUInt32BE(16)>=180 && image.readUInt32BE(20)>=180,`${filename}: photo is too small`);
     const thumb=await readFile(join(dist,'product-thumbnails',`${model.slug}.jpg`));
     assert.equal(thumb.readUInt16BE(0),0xffd8,`${filename}: invalid thumbnail`);
-    assert.ok(html.includes('class="reference-photo"')&&html.includes(`/product-images/${filename}`),`${url}: independent product photograph is missing`);
+    assert.ok(html.includes('class="hardware-stage photo-stage"')&&html.includes(`/product-images/${filename}`),`${url}: interactive product photograph is missing`);
     assert.ok(html.includes(model.reference),`${url}: source attribution is missing`);
-    assert.ok(!html.includes('hardware-stage'),`${url}: an unverified photo key map must not be used`);
+    assert.ok(!html.includes('class="key-grid"')&&!html.includes('class="reference-photo"'),`${url}: duplicate generic calculator remains`);
+    const map=photoHardware(model);
+    assert.ok(map,`${url}: photograph has no key layout`);
+    const [left,top,right,bottom]=map.frame;
+    assert.ok(left>=0&&top>=0&&right<=100&&bottom<=100&&right>left&&bottom>top,`${url}: photo crop is invalid`);
+    const keySet=new Set(map.keys.map(([key])=>key));
+    for (const key of ['0','1','2','3','4','5','6','7','8','9','+','−','×','÷','ac','=']) assert.ok(keySet.has(key),`${url}: photo key missing ${key}`);
+    for (const [key,x,y] of map.keys) assert.ok(x>=0&&x<=1&&y>=0&&y<=1,`${url}: ${key} key outside photograph`);
   }
   assert.ok((await stat(file)).size>3000);
   assert.ok(html.includes('id="sound-toggle"'),`${url}: sound toggle is missing`);
@@ -99,17 +113,34 @@ for(const model of models.filter(model=>model.brand==='Casio')) assert.ok(home.i
 assert.ok(home.includes('/product-images/ti-30xs-multiview.jpg'),'Homepage missing TI photograph');
 for (const model of models.filter(model=>model.photoStrategy)) assert.ok(home.includes(`/product-thumbnails/${model.slug}.jpg`),`Homepage missing ${model.brand} ${model.name} thumbnail`);
 const sitemap=await readFile(join(dist,'sitemap.xml'),'utf8');
-for(const path of ['/',...models.map(pathFor)]) for (const [locale] of languages) {
+const brands=[...new Set(models.map(model=>model.brandSlug))];
+const modelByPath=new Map(models.map(model=>[pathFor(model),model]));
+const pagePaths=['/',...brands.map(brand=>`/${brand}/`),...models.map(pathFor)];
+assert.equal((sitemap.match(/<url>/g)||[]).length,pagePaths.length*languages.length,'Sitemap does not list every canonical page');
+for(const path of pagePaths) for (const [locale] of languages) {
   const local=localizedPath(locale,path);
   assert.ok(sitemap.includes(`https://simulator.zeepora.com${local}`),`Sitemap missing ${local}`);
   const file=join(dist,local,'index.html');
   const html=await readFile(file,'utf8');
+  assert.ok(html.includes('<h1') && html.includes('<meta name="description"'),`${local}: search text is missing`);
   assert.ok(html.includes(`<html lang="${locale}"`),`${local}: incorrect language`);
   assert.ok(html.includes(`rel="canonical" href="https://simulator.zeepora.com${local}"`),`${local}: incorrect canonical`);
   assert.ok(html.includes('id="language-switcher"'),`${local}: language menu missing`);
   for (const [alternate] of languages) assert.ok(html.includes(`hreflang="${alternate}" href="https://simulator.zeepora.com${localizedPath(alternate,path)}"`),`${local}: missing ${alternate} alternate`);
   if (locale==='ar'||locale==='ur') assert.ok(html.includes('dir="rtl"'),`${local}: missing RTL direction`);
+  const json=html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1];
+  assert.ok(json,`${local}: JSON-LD is missing`);
+  const schema=JSON.parse(json);
+  if (path!=='/') assert.ok(schema['@graph']?.some(item=>item['@type']==='BreadcrumbList'),`${local}: breadcrumb data is missing`);
+  if (brands.some(brand=>path===`/${brand}/`)) {
+    assert.ok(html.includes('class="brand-directory"'),`${local}: brand model list is missing`);
+    for (const model of models.filter(model=>path===`/${model.brandSlug}/`)) assert.ok(html.includes(localizedPath(locale,pathFor(model))),`${local}: missing ${model.name}`);
+  } else if (path!=='/') {
+    const model=modelByPath.get(path);
+    const c=seoCopy(locale);
+    for (const answer of [c.qUse(model.brand,model.name),c.qWorks(model.name),c.qExact(model.name)]) assert.ok(html.includes(answer),`${local}: model-specific answer is missing`);
+  }
 }
 assert.ok((await readFile(join(dist,'robots.txt'),'utf8')).includes('Sitemap:'));
 assert.ok((await readFile(join(dist,'llms.txt'),'utf8')).includes('does not claim exact hardware emulation'));
-console.log(`QA passed: ${models.length} model routes across ${languages.length} languages, 50 new source-linked photographs, 61 unique Casio front views, core controls and crawl files.`);
+console.log(`QA passed: ${pagePaths.length*languages.length} canonical pages across ${languages.length} languages, ${brands.length} brand hubs, ${models.length} model guides, images, controls, structured data and crawl files.`);

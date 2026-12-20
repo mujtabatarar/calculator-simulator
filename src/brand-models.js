@@ -80,7 +80,7 @@ export const brandModels = rows.map(([brand,brandSlug,name,family,reference,phot
     brand,brandSlug,name,slug,family,reference,productPage:reference,photoStrategy,
     imageExt:'png',thumbnailExt:'jpg',tone:'brand-preview',
     display:isScientific?'Scientific display':'Desktop display',
-    description:`Explore the ${brand} ${name} with its product photograph and an interactive ${isScientific?'scientific':'arithmetic'} calculation preview. Model-specific modes and hardware behavior are still in development.`,
+    description:`Press the pictured keys of the ${brand} ${name} to try the supported ${isScientific?'scientific':'arithmetic'} calculations. Model-specific modes and hardware behavior are still in development.`,
     supported:isScientific
       ? ['Arithmetic and parentheses','Degree and radian trigonometry','Inverse trigonometry','Logarithms and powers','Factorial, percent and constants','Answer memory and history']
       : ['Arithmetic','Percent','Answer memory and history','Mouse, touch and keyboard input'],
